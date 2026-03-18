@@ -68,7 +68,7 @@ The `<name>` is a free-form label (e.g., `Blade`, `Handle`, `BladeBase`, `Pommel
 </Warning>
 
 <ParamField path="hueShift" type="float">
-  Hue rotation applied uniformly to both `startColor` and `endColor`, in the range `-1.0` to `1.0`. A value of `0` leaves colors unchanged; `0.5` or `-0.5` shifts the hue by 180 degrees.
+  Hue rotation applied uniformly to both `startColor` and `endColor`. A value of `0` leaves colors unchanged; `0.5` or `-0.5` shifts the hue by 180 degrees. The file format accepts any float; the in-game editor slider limits the range to −0.5 to 0.5.
 
   ```text
   hueShift 0.000000
@@ -200,7 +200,7 @@ The `<name>` is a free-form label (e.g., `Blade`, `Handle`, `BladeBase`, `Pommel
 </ParamField>
 
 <ParamField path="blurFade" type="float">
-  Blur fade exponent controlling how quickly the blur fades along the trail. Range: `0–10`. Higher values cause the trail to fade more sharply.
+  Blur fade exponent controlling how quickly the blur fades along the trail. The file parser clamps this to `0–10`; the in-game editor slider limits the range to `0–5`. Higher values cause the trail to fade more sharply.
 
   ```text
   blurFade 1.765374

@@ -25,12 +25,12 @@ VainSabers ships with 6 built-in presets that are extracted to the `UserData/Vai
 
 | Preset name | Description |
 |---|---|
-| `default` | Standard glowing blade with a tapered handle |
-| `simple` | Minimal single-part blade |
-| `thin` | Narrow, precise blade profile |
-| `wide` | Wider, more visible blade |
-| `handle` | Emphasizes the handle geometry |
-| `fancy` | Multi-part decorative design |
+| `default` | Four-part saber: tapered blade, handle, blade base transition, and pommel cap |
+| `vain-ring` | Ring-style saber geometry built from concentric ring parts |
+| `vain-seg-bi` | Bi-color segmented blade |
+| `vain-seg-green` | Green segmented blade |
+| `vain-seg-inv` | Inverted segmented blade using the inverted material |
+| `vain-vanilla` | Eight-part approximation of the default Beat Saber saber appearance |
 
 ## Switching presets
 
@@ -38,7 +38,7 @@ Open **Gameplay Setup** → **VainSabers** tab and use the **SelectedPreset** dr
 
 ## Creating a new preset
 
-Click the **Create New Preset** button in the VainSabers tab. This creates an empty `.txt` file in `UserData/VainSabers/` with the name you provide. You can then:
+Click the **Create New Preset** button in the VainSabers tab. This automatically creates an empty `.txt` file named `NewPreset.txt` in `UserData/VainSabers/`. If that name is already taken, it increments automatically (`NewPreset1.txt`, `NewPreset2.txt`, etc.). You can then:
 
 - Edit it in the in-game saber editor, or
 - Open it in any text editor and write parts by hand using the [preset file format](/configuration/preset-file-format).

@@ -8,27 +8,27 @@ The properties below are available in the editor for the currently selected part
 ## Transform
 
 <ParamField path="Position X" type="number">
-  Local position offset along the X axis in meters.
+  Local position offset along the X axis in meters. UI range: −0.2 to 0.2, increment 0.005.
 </ParamField>
 
 <ParamField path="Position Y" type="number">
-  Local position offset along the Y axis in meters.
+  Local position offset along the Y axis in meters. UI range: −0.2 to 0.2, increment 0.005.
 </ParamField>
 
 <ParamField path="Position Z" type="number">
-  Local position offset along the Z axis in meters.
+  Local position offset along the Z axis in meters. UI range: −0.2 to 0.2, increment 0.005.
 </ParamField>
 
 <ParamField path="Rotation X" type="number">
-  Local Euler rotation around the X axis in degrees.
+  Local Euler rotation around the X axis in degrees. UI range: −180 to 180, increment 5.
 </ParamField>
 
 <ParamField path="Rotation Y" type="number">
-  Local Euler rotation around the Y axis in degrees.
+  Local Euler rotation around the Y axis in degrees. UI range: −180 to 180, increment 5.
 </ParamField>
 
 <ParamField path="Rotation Z" type="number">
-  Local Euler rotation around the Z axis in degrees.
+  Local Euler rotation around the Z axis in degrees. UI range: −180 to 180, increment 5.
 </ParamField>
 
 ## Geometry
@@ -80,7 +80,7 @@ The properties below are available in the editor for the currently selected part
 </ParamField>
 
 <ParamField path="Start Glow" type="number" default="1">
-  Glow intensity at the base of the tube. Maps to the alpha channel in the shader. Values ≥ 0; there is no upper cap in the editor.
+  Glow intensity at the base of the tube. Maps to the alpha channel in the shader. UI range: 0–5.
 </ParamField>
 
 <ParamField path="End Color R" type="number" default="1">
@@ -100,11 +100,11 @@ The properties below are available in the editor for the currently selected part
 </ParamField>
 
 <ParamField path="End Glow" type="number" default="1">
-  Glow intensity at the tip of the tube. Values ≥ 0.
+  Glow intensity at the tip of the tube. UI range: 0–1.5.
 </ParamField>
 
 <ParamField path="Hue Shift" type="number" default="0">
-  Rotates the hue of both the start and end color by this amount. Range: -1 to 1. Applied on top of the RGB values set by the color sliders.
+  Rotates the hue of both the start and end color by this amount. UI range: −0.5 to 0.5, increment 0.025. A value of 0.5 or −0.5 shifts the hue by 180 degrees. Applied on top of the RGB values set by the color sliders.
 </ParamField>
 
 <Tip>
