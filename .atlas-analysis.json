@@ -1,0 +1,67 @@
+{
+  "projectType": "general",
+  "projectName": "VainSabers",
+  "projectDescription": "A highly customizable blur saber mod for Beat Saber that renders motion-blur sabers with a multi-part editor and preset system.",
+  "theme": "palm",
+  "primaryColor": "#9B4DCA",
+  "lightColor": "#C084FC",
+  "darkColor": "#6D28D9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "installation", "quickstart"]
+          },
+          {
+            "group": "Configuration",
+            "pages": ["configuration/global-settings", "configuration/saber-presets", "configuration/preset-file-format"]
+          },
+          {
+            "group": "Saber Editor",
+            "pages": ["editor/overview", "editor/parts", "editor/part-properties"]
+          },
+          {
+            "group": "Guides",
+            "pages": ["guides/creating-presets", "guides/built-in-presets", "guides/troubleshooting"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Motion-blur saber rendering using movement history sampling",
+    "Multi-part saber design with per-part geometry and material control",
+    "In-game floating saber editor for real-time part editing",
+    "Preset system with save/load from plain-text .txt profile files",
+    "Six built-in presets (default, vain-ring, vain-seg-bi, vain-seg-green, vain-seg-inv, vain-vanilla)",
+    "Per-part properties: length, radius, color, glow, blur factor, hue shift, inversion, bulge, end caps",
+    "Tip trail and blade ribbon trail with configurable durations",
+    "Custom shaders (vs_saber, vs_flatglow, vs_flatglow_2side) bundled as an asset bundle",
+    "Beat Saber gameplay setup UI tab for quick settings access",
+    "SiraUtil/Zenject dependency injection integration"
+  ],
+  "publicApiSurface": [
+    "PluginConfig.Enabled",
+    "PluginConfig.CurrentSaber",
+    "PluginConfig.BlurMS",
+    "PluginConfig.BlurSoftness",
+    "PluginConfig.ActiveInMenu",
+    "PluginConfig.TipTrailMS",
+    "PluginConfig.BladeTrailMS",
+    "PluginConfig.SaberQuality",
+    "BlurSaberData.ImportFromFile(string path)",
+    "BlurSaberData.SaveToFile(string path)",
+    "BlurSaberData.AddComponent(string partName)",
+    "BlurSaberData.RemoveComponent(BlurSaberPart part)",
+    "BlurSaberPart (fields: Length, StartRadius, EndRadius, StartColor, EndColor, BlurFactor, BlurFadeFactor, HueShift, Inverted, Lit, BulgeAmount, EnableEndCaps, EndCapExtension, MinimumRings, RenderQueueOffset)",
+    "ConfigUtil.ConfigDir",
+    "ConfigUtil.EnsureDefaultExists()",
+    "VainSabersAssets.SaberShader",
+    "VainSabersAssets.VertexGlowShader",
+    "VainSabersAssets.NormalSaberMaterial",
+    "VainSabersAssets.InvertedSaberMaterial"
+  ]
+}
