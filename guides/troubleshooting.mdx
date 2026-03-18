@@ -1,0 +1,76 @@
+---
+title: "Troubleshooting"
+description: "Fix common issues with VainSabers"
+---
+
+<Note>
+  If your issue is not listed here, check the [GitHub issues page](https://github.com/Vainstains/VainSabers/issues) to see if it has been reported, or open a new issue.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="Sabers not showing up">
+    1. Open **Gameplay Setup** → **VainSabers** tab and confirm that **Enabled** is toggled on.
+    2. Make sure a preset is selected in the dropdown. If the preset field is empty, select one.
+    3. Confirm the selected preset file exists in `Beat Saber/UserData/VainSabers/` (for example, `default.txt`).
+    4. Restart Beat Saber and check again.
+  </Accordion>
+
+  <Accordion title="VainSabers tab missing from Gameplay Setup">
+    The in-game settings panel is provided by BeatSaberMarkupLanguage (BSML). If the tab does not appear:
+
+    1. Verify that **BSIPA** is installed and that Beat Saber has been patched. Without BSIPA, no mods load.
+    2. Verify that **BeatSaberMarkupLanguage** is installed and up to date. Check Mod Assistant.
+    3. Check the Beat Saber console or log file (`Beat Saber/Logs/`) for errors related to VainSabers or BSML at startup.
+  </Accordion>
+
+  <Accordion title="Sabers invisible in menu but visible in-game">
+    Open the **VainSabers** settings tab and enable **Active in Menu**. This option controls whether the blur saber renders on the menu sabers; it defaults to `true` but may have been turned off.
+  </Accordion>
+
+  <Accordion title="Conflict with CustomSabersLite">
+    VainSabers is not compatible with CustomSabersLite. Running both at the same time causes conflicts.
+
+    1. Open Mod Assistant.
+    2. Uncheck **CustomSabersLite** and click **Install or Update** to remove it.
+
+    Alternatively, remove `CustomSabersLite.dll` from `Beat Saber/Plugins/` manually.
+  </Accordion>
+
+  <Accordion title="Preset file not loading / blank sabers">
+    1. Confirm the preset file is in `Beat Saber/UserData/VainSabers/` and has a `.txt` extension.
+    2. Open the file and check that each part begins with a `.part <name>` line. A missing header causes the part to be skipped.
+    3. Try switching to a different preset in the dropdown, then switching back. This forces the mod to reload the file.
+  </Accordion>
+
+  <Accordion title="Editor closes and loses changes">
+    The editor auto-saves when it closes. If changes are not persisting:
+
+    - Make sure a preset is selected before you open the editor. If no preset is selected, the save target is undefined and the write may not occur.
+    - Confirm you have write permission to `Beat Saber/UserData/VainSabers/`.
+  </Accordion>
+
+  <Accordion title="Low performance / low framerate">
+    VainSabers renders additional blur geometry every frame. To reduce the performance impact:
+
+    - Lower **SaberQuality** from `1.0` toward `0.5`. This reduces the geometric complexity of the blur mesh.
+    - Reduce the number of parts in your active preset. Each part is rendered independently.
+    - Lower **BlurMS**. A shorter blur history window means fewer samples and less geometry per frame.
+  </Accordion>
+
+  <Accordion title="Built-in presets missing">
+    The six built-in presets are only extracted when **no `.txt` files exist** in `UserData/VainSabers/`. If you already had files there when you installed VainSabers, the extraction was skipped.
+
+    To restore them:
+
+    1. Back up any custom preset files you want to keep.
+    2. Delete all `.txt` files from `Beat Saber/UserData/VainSabers/`.
+    3. Restart Beat Saber. VainSabers will extract all six built-in presets on startup.
+    4. Copy your backed-up custom presets back into the directory.
+  </Accordion>
+
+  <Accordion title="Sabers look wrong after a Beat Saber update">
+    VainSabers uses HarmonyX to patch Beat Saber methods at runtime. A Beat Saber update can change or remove the methods being patched, causing the mod to malfunction or fail silently.
+
+    Check the [VainSabers GitHub repository](https://github.com/Vainstains/VainSabers) for a compatibility update after any Beat Saber version update. If no update is available yet, you may need to wait or downgrade Beat Saber to the previously supported version.
+  </Accordion>
+</AccordionGroup>

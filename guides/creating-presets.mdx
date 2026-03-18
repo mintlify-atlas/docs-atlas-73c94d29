@@ -1,0 +1,99 @@
+---
+title: "Creating presets"
+description: "Step-by-step guide to designing your own saber preset"
+---
+
+A preset is a plain `.txt` file in `Beat Saber/UserData/VainSabers/` that defines one or more saber parts. You can create presets from inside Beat Saber using the in-game editor, or by editing files directly in a text editor.
+
+<Tabs>
+  <Tab title="In-game editor (recommended)">
+    <Steps>
+      <Step title="Open the VainSabers tab">
+        Launch Beat Saber and go to **Gameplay Setup**. Select the **VainSabers** tab.
+      </Step>
+      <Step title="Create a new preset">
+        Click **Create New Preset**. This creates an empty preset file named `NewPreset.txt` in `UserData/VainSabers/`. If that name is already taken, it increments automatically (`NewPreset1.txt`, `NewPreset2.txt`, etc.).
+      </Step>
+      <Step title="Select the new preset">
+        Choose your new preset from the dropdown. It will be empty until you add parts.
+      </Step>
+      <Step title="Open the editor">
+        Click **Toggle Editor** to open the floating editor panel.
+      </Step>
+      <Step title="Add your first part">
+        Click **Add New Part**. This adds a saber part with default values.
+      </Step>
+      <Step title="Set the basic shape">
+        Adjust the core geometry properties:
+
+        - **Length** — `0.5`–`1.0` for a blade, shorter for handle or decorative parts
+        - **StartRadius** — `0.008` is a reasonable blade width at the base
+        - **EndRadius** — `0.003` tapers the tip; lower values produce a sharper point
+      </Step>
+      <Step title="Match your saber color">
+        Set **StartCustomColorWeight** and **EndCustomColorWeight** to `1.0`. This makes the part pick up your Beat Saber saber color. Values below `1.0` blend toward the color specified in `startColor` / `endColor`.
+      </Step>
+      <Step title="Tune the blur">
+        - **BlurFactor** — `0.5`–`1.0` controls blur intensity; `1.0` is fully blurred
+        - **BlurFadeFactor** — `1.0`–`2.0` produces a natural fade along the blur trail; higher values fade more sharply
+      </Step>
+      <Step title="Add more parts">
+        Click **Add New Part** again to add a handle, decorations, or any other geometry. Each part is positioned and sized independently.
+      </Step>
+      <Step title="Close the editor">
+        Close the editor panel. Your preset is saved automatically when the editor closes.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Manual file editing">
+    <Steps>
+      <Step title="Open the preset directory">
+        Navigate to `Beat Saber/UserData/VainSabers/`.
+      </Step>
+      <Step title="Copy an existing preset">
+        Copy `default.txt` (or another preset) to a new file, for example `my-saber.txt`. Starting from an existing file is easier than writing from scratch.
+      </Step>
+      <Step title="Edit the file">
+        Open `my-saber.txt` in a text editor. Each part begins with a `.part <name>` header followed by its properties on separate lines.
+
+        ```text
+        .part Blade
+        pos 0.000000 0.000000 0.000000
+        rot 0.000000 0.000000 0.000000
+        length 1.000000
+        startRad 0.008000
+        startColor 1.000000 1.000000 1.000000
+        startCustomWeight 1.000000
+        startGlow 0.768432
+        endRad 0.003000
+        endColor -0.461275 -0.507008 -0.499476
+        endCustomWeight 0.835980
+        endGlow 0.470669
+        blur 1.000000
+        blurFade 1.765374
+        enableEndCaps 1
+        ...
+        ```
+
+        See the [preset file format](/configuration/preset-file-format) reference for a full list of keys.
+      </Step>
+      <Step title="Save the file">
+        Save `my-saber.txt`. The file will appear in the in-game preset dropdown next time you open the VainSabers tab.
+      </Step>
+      <Step title="Reload the preset in-game">
+        In the VainSabers tab, switch to a different preset, then switch back to `my-saber`. This forces the mod to re-read the file.
+
+        <Tip>
+          You can iterate quickly by keeping a text editor open alongside Beat Saber: edit and save the file, then switch away and back to the preset to hot-reload your changes without restarting the game.
+        </Tip>
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Practical tips
+
+- **Start from `default`** — the built-in `default.txt` preset is a well-tuned starting point. Duplicate it and adjust values rather than starting from nothing.
+- **Negative color values produce dark fades** — `endColor` values below zero result in a color darker than black (subtractive HDR). This is how the default blade gets its dark tip fade.
+- **`renderQueueOffset` controls draw order for overlapping parts** — if two parts overlap and you see z-fighting or incorrect transparency, increase `renderQueueOffset` on the part that should render on top.
+- **Back up presets you like** — copy preset files somewhere safe before experimenting. There is no undo history for file edits.

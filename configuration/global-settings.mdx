@@ -1,0 +1,71 @@
+---
+title: "Global settings"
+description: "Configure VainSabers behavior from the Beat Saber gameplay setup panel"
+---
+
+All VainSabers settings are exposed in the **VainSabers** tab of the Beat Saber **Gameplay Setup** panel. Changes take effect immediately and are persisted automatically to `Beat Saber/UserData/VainSabers.json` by IPA (Illusion Plugin Architecture).
+
+## Settings reference
+
+<ParamField path="Enabled" type="boolean" default="true">
+  Enable or disable the mod entirely. When set to `false`, VainSabers will not render custom sabers and the game reverts to its default saber appearance. Corresponds to the **ModEnabled** toggle in the UI.
+</ParamField>
+
+<ParamField path="CurrentSaber" type="string" default="default">
+  Name of the active saber preset. This is the preset filename without the `.txt` extension (e.g., `"default"` loads `VainSabers/default.txt`). Changed via the **SelectedPreset** dropdown, which also triggers a live update through `MenuSaberManager`.
+
+  See [Saber presets](/configuration/saber-presets) for how to manage preset files.
+</ParamField>
+
+<ParamField path="BlurMS" type="integer" default="16">
+  Blur window duration in milliseconds. Internally converted to seconds when passed to the shader:
+
+  ```
+  BlurTime = BlurMS * 0.001f
+  ```
+
+  Lower values produce a tighter, sharper motion blur; higher values produce a longer, softer trail. Corresponds to the **BlurMilliseconds** slider in the UI.
+</ParamField>
+
+<ParamField path="BlurSoftness" type="float" default="0.8">
+  Controls the `_VainSaberBlurSoftness` global shader parameter. Higher values produce a softer falloff at the edges of the blur trail. Corresponds to the **BlurSoftness** slider in the UI.
+</ParamField>
+
+<ParamField path="ActiveInMenu" type="boolean" default="true">
+  When enabled, VainSabers renders your custom sabers in the Beat Saber main menu. When disabled, the default saber model is used in the menu while custom sabers still appear during gameplay. Corresponds to the **ShowInMenu** toggle in the UI.
+</ParamField>
+
+<ParamField path="TipTrailMS" type="integer" default="140">
+  Duration in milliseconds of the tip trail — the thin ribbon emitted from the tip of the blade. Longer values create a more extended trailing effect. Corresponds to the **TipMilliseconds** slider in the UI.
+</ParamField>
+
+<ParamField path="BladeTrailMS" type="integer" default="60">
+  Duration in milliseconds of the blade ribbon trail — the wider trail emitted along the full length of the blade. Corresponds to the **BladeMilliseconds** slider in the UI.
+</ParamField>
+
+<ParamField path="SaberQuality" type="float" default="1.0">
+  Controls the number of ring vertices used when rendering each saber tube part. The vertex count is computed per-part based on radius:
+
+  ```
+  ringVerts = Clamp(Round(SaberQuality * Lerp(6, 36, InverseLerp(0.0, 0.02, radius))), 6, 36)
+  ```
+
+  A value of `1.0` uses the full vertex budget. Lower values reduce geometry and improve performance; the minimum is clamped to 6 vertices and the maximum to 36. Corresponds to the **SaberQuality** slider in the UI.
+</ParamField>
+
+## Accessing settings
+
+<Steps>
+  <Step title="Launch Beat Saber">
+    Start the game with VainSabers installed via IPA.
+  </Step>
+  <Step title="Open Gameplay Setup">
+    From the main menu, click the **Gameplay Setup** button (the panel icon to the left of the Play button).
+  </Step>
+  <Step title="Open the VainSabers tab">
+    Select the **VainSabers** tab from the panel's tab bar.
+  </Step>
+  <Step title="Adjust settings">
+    All settings on this page are available here. Changes are saved automatically when you close the panel.
+  </Step>
+</Steps>

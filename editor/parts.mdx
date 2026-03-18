@@ -1,0 +1,55 @@
+---
+title: "Managing parts"
+description: "Add, select, and remove saber parts in the in-game editor"
+---
+
+A saber is made up of one or more **parts**. Each part is a `BlurSaberPart` MonoBehaviour that renders one blur tube segment. You can stack multiple parts on the same saber root and offset them with position and rotation to build complex shapes.
+
+## Part list dropdown
+
+The editor shows a dropdown populated from `BlurSaberData.Components` on the right saber. Each entry in the list is the name of an existing part. Selecting a part from the dropdown loads its current values into all the editor sliders and toggles.
+
+## Adding a part
+
+Click **Add New Part**. This calls `AddComponent()` on both the right and left sabers, creating a new `BlurSaberPart` named `"Part N"` (where N is the next available number). The dropdown refreshes automatically and the new part is selected.
+
+New parts are created with sensible defaults so they are visible immediately:
+
+| Property | Default |
+|---|---|
+| Length | 0.1 m |
+| StartRadius | 0.03 m |
+| EndRadius | 0.03 m |
+| StartColor / EndColor | White (1, 1, 1) |
+| StartCustomColorWeight | 1.0 |
+| StartGlow / EndGlow | 1.0 |
+| BlurFactor | 1.0 |
+| BlurFadeFactor | 1.0 |
+| EnableEndCaps | true |
+| EndCapExtension | 0.25 |
+| Inverted | false |
+| Lit | false |
+
+## Selecting a part
+
+Choose a part from the dropdown. The editor immediately reads all property values from that part and updates every slider and toggle to match. Any changes you make after selecting apply only to the selected part.
+
+## Removing a part
+
+Click **Remove Selected Part**. This calls `RemoveComponent()` on both sabers for the currently selected part. The part is destroyed and the dropdown refreshes. There is no undo; if you remove a part by mistake, close and reopen the editor without saving to restore from the last-saved preset state.
+
+## Part naming
+
+Parts are named automatically on creation (`"Part N"`). These names are preserved in preset files using the `.part <name>` format, so part identity is tied to the name. Avoid duplicate names across parts in the same preset.
+
+## Stacking multiple parts
+
+All parts share the same saber root transform. Use the **Position** (X, Y, Z) and **Rotation** (X, Y, Z) properties on each part to offset and angle them relative to the root. This lets you layer differently colored or shaped segments to build the final look.
+
+## Changes apply to both sabers
+
+Every slider or toggle interaction goes through an internal `ApplyToBoth` helper that looks up the matching part by name on both sabers and applies the same value. You never need to edit the left and right saber separately.
+
+## Related
+
+- [Part properties](/editor/part-properties) — full reference for every slider and toggle

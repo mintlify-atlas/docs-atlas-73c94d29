@@ -1,97 +1,65 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "VainSabers"
+description: "A highly customizable blur saber mod for Beat Saber — multi-part saber design, motion-blur rendering, and a built-in in-game editor."
 ---
 
-## Setting up
-
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install VainSabers via Mod Assistant or manually in minutes.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get blur sabers running in your first Beat Saber session.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Saber Editor" icon="pen-ruler" href="/editor/overview">
+    Design and edit saber parts live in the Beat Saber menu.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Preset Format" icon="file-lines" href="/configuration/preset-file-format">
+    Understand and hand-craft saber preset `.txt` files.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What is VainSabers?
 
-Everything you need to create world-class documentation.
+VainSabers is a **blur saber mod** for Beat Saber — similar to ReeSabers but with a focus on a fully in-game editing workflow and a flexible multi-part saber system.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+Each saber is composed of one or more **parts** (blade, handle, pommel, etc.), and each part is rendered as a motion-blur tube mesh that deforms along the saber's recent movement history. The result is a smooth, cinematic blur effect that follows every swing.
 
-## Need inspiration?
+<Note>
+VainSabers is incompatible with **CustomSabersLite**. Disable whichever mod you are not using before launching Beat Saber.
+</Note>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Motion-blur rendering" icon="wand-magic-sparkles">
+    Sabers deform along 16-sample movement history for smooth, realistic blur at any swing speed.
+  </Card>
+  <Card title="Multi-part saber design" icon="cubes">
+    Stack multiple independently-configured parts (blade, handle, rings, etc.) to build any saber shape.
+  </Card>
+  <Card title="In-game floating editor" icon="sliders">
+    Edit every part property live inside Beat Saber without restarting the game.
+  </Card>
+  <Card title="Preset system" icon="floppy-disk">
+    Save and load saber designs as plain-text `.txt` files. Six built-in presets included.
+  </Card>
+  <Card title="Custom shaders" icon="paintbrush">
+    Bundled `vs_saber`, `vs_flatglow`, and `vs_flatglow_2side` shaders for glow and inversion effects.
+  </Card>
+  <Card title="Tip & blade trails" icon="sparkles">
+    Separate configurable tip trail and blade ribbon trail with millisecond-precision timing.
+  </Card>
+</CardGroup>
+
+## Built-in presets
+
+VainSabers ships with six presets that are extracted to your `UserData/VainSabers/` folder on first launch:
+
+| Preset | Description |
+|---|---|
+| `default` | Classic multi-part blade with handle and pommel |
+| `vain-ring` | Ring-style decorative saber shape |
+| `vain-seg-bi` | Segmented bi-color saber |
+| `vain-seg-green` | Green segmented variant |
+| `vain-seg-inv` | Segmented inverted rendering |
+| `vain-vanilla` | Vanilla Beat Saber-style approximation |

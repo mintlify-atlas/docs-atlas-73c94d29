@@ -1,0 +1,88 @@
+---
+title: "Installation"
+description: "Install VainSabers using Mod Assistant or manually"
+---
+
+## Prerequisites
+
+Before installing VainSabers, make sure you have the following:
+
+- Beat Saber (PC)
+- [BSIPA](https://github.com/bsmg/BeatSaber-IPA-Reloaded) mod loader installed and patched
+- BeatSaberMarkupLanguage (BSML)
+- SiraUtil
+
+BSIPA, BSML, and SiraUtil are all available through Mod Assistant.
+
+<Warning>
+  VainSabers is incompatible with CustomSabersLite. If you have CustomSabersLite installed, disable it in Mod Assistant or by removing its `.dll` from `Beat Saber/Plugins/` before proceeding.
+</Warning>
+
+## Install VainSabers
+
+<Tabs>
+  <Tab title="Mod Assistant (recommended)">
+    <Steps>
+      <Step title="Open Mod Assistant">
+        Launch Mod Assistant and make sure it is pointed at your Beat Saber installation.
+      </Step>
+      <Step title="Find VainSabers">
+        In the mod list, search for **VainSabers** and check the box next to it.
+      </Step>
+      <Step title="Install">
+        Click **Install or Update**. Mod Assistant will install VainSabers and any missing dependencies automatically.
+      </Step>
+      <Step title="Launch Beat Saber">
+        Start Beat Saber. BSIPA will load VainSabers on startup.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Manual">
+    <Steps>
+      <Step title="Download the release">
+        Download the latest `VainSabers.dll` from the [releases page](https://github.com/vainsabers/VainSabers/releases).
+      </Step>
+      <Step title="Place the .dll in Plugins">
+        Copy `VainSabers.dll` into your `Beat Saber/Plugins/` directory.
+
+        ```text
+        Beat Saber/
+        └── Plugins/
+            └── VainSabers.dll
+        ```
+      </Step>
+      <Step title="Install dependencies">
+        Make sure BSML and SiraUtil are also present in `Beat Saber/Plugins/`. Install them through Mod Assistant if they are missing.
+      </Step>
+      <Step title="Launch Beat Saber">
+        Start Beat Saber. BSIPA will load VainSabers on startup.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## First launch
+
+<Note>
+  On first launch, VainSabers automatically creates the `Beat Saber/UserData/VainSabers/` directory and extracts six default preset files:
+
+  - `default.txt`
+  - `vain-ring.txt`
+  - `vain-seg-bi.txt`
+  - `vain-seg-green.txt`
+  - `vain-seg-inv.txt`
+  - `vain-vanilla.txt`
+
+  These presets are embedded in the mod and will only be extracted if no preset files already exist in the directory.
+</Note>
+
+## File locations
+
+After installation, VainSabers uses two locations on disk:
+
+| Path | Contents |
+|---|---|
+| `Beat Saber/UserData/VainSabers/` | Preset `.txt` files |
+| `Beat Saber/UserData/VainSabers.json` | Global settings managed by BSIPA |
+
+You can place additional preset files in the `VainSabers/` directory and they will appear in the in-game preset dropdown.

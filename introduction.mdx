@@ -1,0 +1,48 @@
+---
+title: "Introduction"
+description: "What VainSabers is, how it works, and what to expect"
+---
+
+VainSabers is a blur saber mod for Beat Saber. It renders your sabers with a motion-blur effect by sampling movement history over a configurable time window, producing multi-segment trail geometry that approximates the look of high-speed blade motion.
+
+It is similar in concept to ReeSabers but implemented independently, with its own asset pipeline and preset system.
+
+## How it works
+
+When you swing a saber, VainSabers captures positional history over a rolling time window (controlled by `BlurMS`). It uses that history to construct a blur mesh that stretches along the arc of the swing. Separate trail parameters (`TipTrailMS`, `BladeTrailMS`) let you tune how the tip and body of the blade decay independently.
+
+The mod hooks into Beat Saber at the app, menu, and standard player levels using SiraUtil/Zenject installers, and patches game methods at runtime with HarmonyX.
+
+## Differences from other saber mods
+
+- **Multi-part blur geometry** — tip and blade trails are controlled separately, letting you shape how the motion smear looks across the length of the saber.
+- **Preset system** — configurations are stored as plain `.txt` files in `Beat Saber/UserData/VainSabers/`. You can create, share, and switch presets without editing JSON by hand.
+- **In-game editor** — a BSML-powered panel lets you adjust settings and switch presets without leaving Beat Saber.
+- **Menu preview** — the `ActiveInMenu` option lets you see the blur effect on the menu sabers before launching a song.
+
+## Current state
+
+VainSabers is functional and usable, but it is an early-stage mod. You may encounter rough edges, especially when first configuring it. Once set up with a working preset, it runs reliably.
+
+<Warning>
+  VainSabers is incompatible with CustomSabersLite. If you have CustomSabersLite installed, disable it before enabling VainSabers. Running both at the same time will cause conflicts.
+</Warning>
+
+## Dependencies
+
+VainSabers requires the following mods to be installed:
+
+| Dependency | Purpose |
+|---|---|
+| [BSIPA](https://github.com/bsmg/BeatSaber-IPA-Reloaded) | Beat Saber mod loader |
+| HarmonyX | Runtime method patching |
+| SiraUtil | Dependency injection via Zenject |
+| BeatSaberMarkupLanguage (BSML) | In-game settings UI |
+
+All of these are available through Mod Assistant and are commonly required by other Beat Saber mods.
+
+## Next steps
+
+<Card title="Installation" icon="download" href="/installation">
+  Install VainSabers using Mod Assistant or manually.
+</Card>

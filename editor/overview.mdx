@@ -1,0 +1,52 @@
+---
+title: "Editor overview"
+description: "Use the in-game floating editor to design saber parts in real time"
+---
+
+The VainSabers saber editor is a floating BSML screen (180×250 units, scaled to 0.45×) that appears in the Beat Saber menu at position (0, 1.2, 1.5). It lets you build and tweak saber parts without leaving the game.
+
+From the editor you can:
+
+- Add and remove saber parts
+- Select any part from a dropdown and adjust its properties with sliders and toggles
+- See changes apply to the menu sabers in real time
+
+<Note>
+Every change you make applies to both the left and right saber simultaneously. The editor reads and displays values from the right saber, but all edits are mirrored to the left saber automatically.
+</Note>
+
+## Opening the editor
+
+<Steps>
+  <Step title="Open Gameplay Setup">
+    In the Beat Saber main menu, open the Gameplay Setup panel.
+  </Step>
+  <Step title="Go to the VainSabers tab">
+    Select the **VainSabers** tab inside Gameplay Setup.
+  </Step>
+  <Step title="Select a preset">
+    Choose the preset you want to edit from the preset selector. The editor saves back to whichever preset is active.
+  </Step>
+  <Step title="Toggle the editor open">
+    Click the **Toggle Editor** button. The floating editor panel appears at position (0, 1.2, 1.5) in front of you.
+  </Step>
+  <Step title="Edit your parts">
+    Add, remove, or select parts from the dropdown and adjust properties with the sliders and toggles. Changes appear on the menu sabers immediately.
+  </Step>
+  <Step title="Close to save">
+    Click **Toggle Editor** again to close the panel. The current saber configuration is saved automatically.
+  </Step>
+</Steps>
+
+## Auto-save on close
+
+When you close the editor while a preset is active, VainSabers automatically calls `BlurSaberData.SaveToFile` to write the right saber's current configuration to the active preset file. Both sabers then reload from that file via `SetPreset`, so the left and right sabers stay in sync.
+
+<Warning>
+Closing the editor triggers an immediate save to the preset file. If you close accidentally mid-edit, your partial changes will be written to the preset. Toggle the editor back open to continue editing, or reload the preset from the VainSabers tab to discard the unwanted save.
+</Warning>
+
+## Next steps
+
+- [Managing parts](/editor/parts) — add, select, and remove parts
+- [Part properties](/editor/part-properties) — reference for every editable property

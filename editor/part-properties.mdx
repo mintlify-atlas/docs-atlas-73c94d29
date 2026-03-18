@@ -1,0 +1,158 @@
+---
+title: "Part properties"
+description: "Reference for every editable property of a saber part"
+---
+
+The properties below are available in the editor for the currently selected part. All changes apply to both sabers simultaneously.
+
+## Transform
+
+<ParamField path="Position X" type="number">
+  Local position offset along the X axis in meters.
+</ParamField>
+
+<ParamField path="Position Y" type="number">
+  Local position offset along the Y axis in meters.
+</ParamField>
+
+<ParamField path="Position Z" type="number">
+  Local position offset along the Z axis in meters.
+</ParamField>
+
+<ParamField path="Rotation X" type="number">
+  Local Euler rotation around the X axis in degrees.
+</ParamField>
+
+<ParamField path="Rotation Y" type="number">
+  Local Euler rotation around the Y axis in degrees.
+</ParamField>
+
+<ParamField path="Rotation Z" type="number">
+  Local Euler rotation around the Z axis in degrees.
+</ParamField>
+
+## Geometry
+
+<ParamField path="Length" type="number" default="0.1">
+  Tube length in meters. The editor uses a cubic-root slider, so the real value applied to the part equals the slider value cubed (`real = value³`). Valid range after cubing: 0.0001–1.0 m.
+</ParamField>
+
+<ParamField path="Start Radius" type="number" default="0.03">
+  Radius of the tube at its base, in meters. Minimum 0.0001 m.
+</ParamField>
+
+<ParamField path="End Radius" type="number" default="0.03">
+  Radius of the tube at its tip, in meters. Minimum 0.0001 m.
+</ParamField>
+
+<ParamField path="BulgeAmount" type="number" default="0">
+  Midpoint radius multiplier. The shader scales the radius at each ring by `radius *= 1 + 4*(t - t²) * bulgeAmount`, where `t` is the normalized position along the tube (0 at base, 1 at tip). Range: -1 to 1. Positive values bow the tube outward; negative values pinch it inward.
+</ParamField>
+
+<ParamField path="MinimumRings" type="number" default="2">
+  Minimum number of ring segments along the tube length. Range: 2–10. Higher values produce a smoother curve when BulgeAmount or tapering is strong.
+</ParamField>
+
+<ParamField path="EnableEndCaps" type="boolean" default="true">
+  When enabled, tapered zero-radius caps are added at the start and end of the tube, giving it a pointed finish.
+</ParamField>
+
+<ParamField path="EndCapExtension" type="number" default="0.25">
+  How far the end caps extend beyond the tube ends. Range: 0–3.
+</ParamField>
+
+## Color & glow
+
+<ParamField path="Start Color R" type="number" default="1">
+  Red channel of the color at the base of the tube. Range: 0–1 (the slider accepts values below 0 for HDR dark effects when combined with the inverted material).
+</ParamField>
+
+<ParamField path="Start Color G" type="number" default="1">
+  Green channel of the color at the base of the tube.
+</ParamField>
+
+<ParamField path="Start Color B" type="number" default="1">
+  Blue channel of the color at the base of the tube.
+</ParamField>
+
+<ParamField path="Start Custom Color Weight" type="number" default="1">
+  How much of the player's selected saber color is blended into the start color. 0 = use the part color as-is; 1 = fully tinted by the player color. Range: 0–1.
+</ParamField>
+
+<ParamField path="Start Glow" type="number" default="1">
+  Glow intensity at the base of the tube. Maps to the alpha channel in the shader. Values ≥ 0; there is no upper cap in the editor.
+</ParamField>
+
+<ParamField path="End Color R" type="number" default="1">
+  Red channel of the color at the tip of the tube.
+</ParamField>
+
+<ParamField path="End Color G" type="number" default="1">
+  Green channel of the color at the tip of the tube.
+</ParamField>
+
+<ParamField path="End Color B" type="number" default="1">
+  Blue channel of the color at the tip of the tube.
+</ParamField>
+
+<ParamField path="End Custom Color Weight" type="number" default="1">
+  Player color blend at the tip of the tube. Range: 0–1.
+</ParamField>
+
+<ParamField path="End Glow" type="number" default="1">
+  Glow intensity at the tip of the tube. Values ≥ 0.
+</ParamField>
+
+<ParamField path="Hue Shift" type="number" default="0">
+  Rotates the hue of both the start and end color by this amount. Range: -1 to 1. Applied on top of the RGB values set by the color sliders.
+</ParamField>
+
+<Tip>
+Set Start Color or End Color channels to negative values to produce a dark, transparent look when the **Inverted** material is active. This technique lets you cut holes in or darken other overlapping parts.
+</Tip>
+
+## Blur
+
+<ParamField path="Blur Factor" type="number" default="1">
+  Multiplier on the global blur time delta for this part. 0 = the part is always rendered at its rest position (no blur trail); 1 = full blur based on the saber's swing speed. Range: 0–1.
+</ParamField>
+
+<ParamField path="Blur Fade Factor" type="number" default="1">
+  Exponent that controls how quickly the blur trail fades toward the edges of the swing arc. Higher values produce a sharper, more concentrated trail. Range: 0–5.
+</ParamField>
+
+## Material
+
+<ParamField path="Inverted" type="boolean" default="false">
+  When enabled, the part uses the `saberinverted` material (or `saberlitinverted` when **Lit** is also enabled), which renders with inverted mesh normals. Use this for inside-out geometry or dark cutout effects.
+</ParamField>
+
+<ParamField path="Lit" type="boolean" default="false">
+  When enabled, the part uses the `saberlit` or `saberlitinverted` material variants, which support PBR-style ambient lighting.
+</ParamField>
+
+<Note>
+The `saberlit` material responds to scene ambient light, which can make parts look more grounded in environments with strong directional lighting. Most community presets use the default unlit material, which produces consistent brightness regardless of the environment.
+</Note>
+
+## Advanced
+
+<ParamField path="Look Dir X" type="number" default="0">
+  X component of the fixed world-space direction vector used when **Use Look Dir** is enabled.
+</ParamField>
+
+<ParamField path="Look Dir Y" type="number" default="0">
+  Y component of the fixed world-space direction vector used when **Use Look Dir** is enabled.
+</ParamField>
+
+<ParamField path="Look Dir Z" type="number" default="0">
+  Z component of the fixed world-space direction vector used when **Use Look Dir** is enabled.
+</ParamField>
+
+<ParamField path="Use Look Dir" type="boolean" default="false">
+  When enabled, the part orients itself using the **Look Dir** vector instead of inheriting rotation from the parent saber transform. Useful for parts that should always face a fixed direction regardless of saber orientation.
+</ParamField>
+
+<ParamField path="Render Queue Offset" type="number" default="0">
+  Integer offset added to the base render queue value of 3600. Increase to draw this part on top of others; decrease to draw it behind. Useful for controlling draw order between overlapping parts on the same saber.
+</ParamField>

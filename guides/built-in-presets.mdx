@@ -1,0 +1,91 @@
+---
+title: "Built-in presets"
+description: "Overview of the six saber presets included with VainSabers"
+---
+
+VainSabers ships with six preset files embedded in the mod. They are extracted to `Beat Saber/UserData/VainSabers/` automatically on first launch.
+
+<Note>
+  The built-in presets are only extracted when **no `.txt` files exist** in `UserData/VainSabers/`. If you already have preset files in that directory (including ones you created), the extraction step is skipped.
+</Note>
+
+## Preset list
+
+| Preset | File | Description |
+|---|---|---|
+| `default` | `default.txt` | Four-part saber: blade, handle, blade base, and pommel. The starting preset on a fresh install. |
+| `vain-ring` | `vain-ring.txt` | Ring-style saber geometry. |
+| `vain-seg-bi` | `vain-seg-bi.txt` | Bi-color segmented blade. |
+| `vain-seg-green` | `vain-seg-green.txt` | Green segmented blade. |
+| `vain-seg-inv` | `vain-seg-inv.txt` | Inverted segmented blade. |
+| `vain-vanilla` | `vain-vanilla.txt` | Approximation of the default Beat Saber saber appearance. |
+
+## The `default` preset
+
+The `default` preset is composed of four parts that together form a complete saber shape.
+
+### Blade
+
+The main glowing blade running the full length of the saber.
+
+- **Length** `1.0` — full saber length
+- **StartRadius** `0.008` → **EndRadius** `0.003` — tapers from base to tip
+- **endColor** `−0.46 −0.51 −0.50` — negative HDR values produce a dark fade at the tip
+- **blurFade** `1.765` — moderate fade along the blur trail
+- **enableEndCaps** `1` — rounded caps at each end of the part
+- **endCapExtension** `0.815` — extends the end cap beyond the part geometry
+
+### Handle
+
+The grip section that sits behind the blade.
+
+- **rot** `180 0 0` — rotated 180° so it points in the opposite direction, toward the player's hand
+- **Length** `0.126` — short section covering the grip area
+- **hueShift** `−0.05` — slight hue offset from the saber color
+- **startColor / endColor** — very dark negative values; the handle appears nearly black
+- **blurFade** `0.0` — no fade, giving the handle a solid static look
+- **renderQueueOffset** `6` — drawn on top of other parts when they overlap
+- **bulgeAmount** `−0.2` — slightly concave profile
+
+### BladeBase
+
+A short bright section at the base of the blade where it meets the handle.
+
+- **Length** `0.027` — narrow transition zone
+- **startRad** `0.011` → **endRad** `0.008` — slightly wider than the blade tip
+- **blurFade** `5.0` — aggressive fade; creates a bright flare effect at the base
+- **bulgeAmount** `−0.1` — subtle concave shape
+- **minimumRings** `4` — lower ring count since the part is short
+
+### Pommel
+
+A decorative cap at the very bottom of the handle.
+
+- **pos Z** `−0.145` — offset 14.5 cm below the saber origin (past the end of the handle)
+- **Length** `0.019` — small sphere-like shape
+- **startRad** `0.005` → **endRad** `0.010` — widens toward the end (inverted taper)
+- **bulgeAmount** `+0.2` — convex bulge, making the part read as a rounded cap
+- **minimumRings** `3` — minimum for this short part
+
+## Restoring built-in presets
+
+If you delete or overwrite the built-in preset files, you can restore them by triggering the extraction logic again.
+
+<Warning>
+  The steps below delete **all** `.txt` files in `UserData/VainSabers/`, including any custom presets you have created. Back up any presets you want to keep before proceeding.
+</Warning>
+
+<Steps>
+  <Step title="Back up your custom presets">
+    Copy any `.txt` files you want to keep from `Beat Saber/UserData/VainSabers/` to a safe location.
+  </Step>
+  <Step title="Delete all preset files">
+    Delete every `.txt` file in `Beat Saber/UserData/VainSabers/`. The directory must contain no `.txt` files for extraction to run.
+  </Step>
+  <Step title="Restart Beat Saber">
+    Launch Beat Saber. VainSabers detects that the directory has no preset files and extracts all six built-in presets.
+  </Step>
+  <Step title="Restore your custom presets">
+    Copy your backed-up preset files back into `Beat Saber/UserData/VainSabers/`.
+  </Step>
+</Steps>

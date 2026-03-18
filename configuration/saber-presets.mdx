@@ -1,0 +1,64 @@
+---
+title: "Saber presets"
+description: "Manage and switch between saber preset files"
+---
+
+Saber presets are plain-text `.txt` files that define the shape, color, blur, and material properties of your sabers. Each preset can contain multiple named parts (blade, handle, etc.).
+
+## Preset file location
+
+All preset files live in:
+
+```
+Beat Saber/UserData/VainSabers/
+```
+
+Each file follows the naming convention `<preset-name>.txt`. The preset name shown in the UI is the filename without the `.txt` extension.
+
+## Built-in presets
+
+VainSabers ships with 6 built-in presets that are extracted to the `UserData/VainSabers/` folder automatically on first launch.
+
+<Note>
+  Built-in presets are only extracted when **no `.txt` files are present** in the `UserData/VainSabers/` directory. If you delete your presets and want to restore the defaults, remove all `.txt` files from that folder and relaunch Beat Saber.
+</Note>
+
+| Preset name | Description |
+|---|---|
+| `default` | Standard glowing blade with a tapered handle |
+| `simple` | Minimal single-part blade |
+| `thin` | Narrow, precise blade profile |
+| `wide` | Wider, more visible blade |
+| `handle` | Emphasizes the handle geometry |
+| `fancy` | Multi-part decorative design |
+
+## Switching presets
+
+Open **Gameplay Setup** → **VainSabers** tab and use the **SelectedPreset** dropdown to choose from all `.txt` files found in `UserData/VainSabers/`. Switching a preset immediately reloads the saber via `BlurSaberData.ImportFromFile`, replacing all current parts with those defined in the selected file.
+
+## Creating a new preset
+
+Click the **Create New Preset** button in the VainSabers tab. This creates an empty `.txt` file in `UserData/VainSabers/` with the name you provide. You can then:
+
+- Edit it in the in-game saber editor, or
+- Open it in any text editor and write parts by hand using the [preset file format](/configuration/preset-file-format).
+
+## How presets are loaded
+
+When a preset is selected, `BlurSaberData.ImportFromFile(path)` reads the file line by line, creating a `BlurSaberPart` for each `.part` block. All existing parts on the saber are replaced.
+
+The path resolved is:
+
+```
+Beat Saber/UserData/VainSabers/<CurrentSaber>.txt
+```
+
+If the file does not exist, VainSabers logs a warning and leaves the saber unchanged.
+
+## How presets are saved
+
+When you close the in-game saber editor, `BlurSaberData.SaveToFile(path)` writes all current parts back to the same `.txt` file in the same key-value format. Hand-edited files are safe — saving only overwrites the file you have selected.
+
+## File format
+
+For the complete reference of all keys and values supported in preset files, see [Preset file format](/configuration/preset-file-format).
